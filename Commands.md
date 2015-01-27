@@ -1,5 +1,3 @@
-## For the users
-
 **`get <package-identifier>`**  
 Will search all registered servers for the **global** `package-identifier` and download it into a temporary directory. 
 It is accessible by `package-identifier` on this computer now.
@@ -25,18 +23,20 @@ Will run a test provided by the `build`'d package matching `package-identifier`.
 Will run the install script of the `build`'d package matching `package-identifier`.
 Will also `test` the package if possible.
 
-*Note: when the package is global, the install will be global, too, but not in the upm way, but the *global* global way.
-(e.g. globally installed libraries can be used from outside of upm)*
+*Note: when the package is global, the install will be global, too, but not in the upm way, but the **global** global way.
+(e.g. globally installed libraries can be used from outside of upm).  
+Those kinds of installs usually go into default paths (like /usr/local on Unix).*
 
 **`remove [(-l | --local)] <package-identifier>`**  
 Will remove the package matching `package-identifier`.  
-If the package is local, upm will check if the package *is* a upm package, and after that,
-if neither of -l or --local is given, it will ask if you *really* want to do that.
+If the package is local, you have to specify `-l` or `--local`. After that, upm will check if the package *is* a upm package.
 
-## For the packagers
+**`copy [(-f | --force)] <package-ident-from> <package-ident-to>`**
+Copies the package matching `package-ident-from` so that the second copy matches `package-ident-to`. If `package-ident-to` has a matching package, the command will only execute when either `-f` or `--force` is listed.
 
-**`pack <package-ident>`**   
-Will package the project at the *local* `package-ident` and make it available to this computer.
+Use to make local packages global or copy packages between archives.
 
-**`unpack <package-identifier> <to>`**  
-Will unpack the package matching the *global* `package-identifier` to `to`.
+**`move [(-f | --force)] <package-ident-from> <package-ident-to>`**
+Moves the package matching `package-ident-from` so that it matches `package-ident-to`. If `package-ident-to` has a matching package, the command will only execute when either `-f` or `--force` is listed.
+
+Same as `copy <package-ident-from> <package-ident-to>` and `remove <package-ident-from>`
