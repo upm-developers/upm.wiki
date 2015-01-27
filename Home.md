@@ -1,1 +1,1 @@
-The upm package manager is planned to be a package manager independent from the operating system and the programming language of the project (if any!). It should solve the problem of easy use for both the packager and the user, including solving dependencies. Therefore upm itself should have as less depenencies as possible for easy installing (since that would not be possible with upm :wink: ).
+
