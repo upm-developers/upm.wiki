@@ -1,3 +1,5 @@
-The syntax should be as easy as possible.
+The syntax should be as easy as possible.  
 The general form is:
-`upm <command> --<long-option> -<abcdefg> <argument 1> <argument 2> <argument N>`
+`upm <command> [<arguments>] [--<long-option> [<argument-for-option>]] [-<a-zA-Z>]`  
+Multiple short options with `-` can be put together as in:
+`-a -b` is the same as `-ab`
