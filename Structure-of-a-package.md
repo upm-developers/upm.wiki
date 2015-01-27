@@ -3,9 +3,10 @@ However, it somehow *has* to read your package, so here are the rules you can't 
   1. Create a file called `.upm-package-meta` in the root of your package.  
 
 The file only consists of key-value-bindings:  
-`key: value  
-
-key2: value`  
+```
+key: value  
+key2: value
+```  
 
 ## Values
 The types of values the key can have are:
