@@ -4,3 +4,4 @@
 [Package identifiers](https://github.com/m-bra/upm/wiki/Package-identifiers)  
 [Dependencies](https://github.com/m-bra/upm/wiki/Dependencies)  
 [Commands](https://github.com/m-bra/upm/wiki/Commands)   
+[Structure of a Package](https://github.com/m-bra/upm/wiki/Structure-of-a-package)   
