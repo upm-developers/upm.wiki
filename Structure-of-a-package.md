@@ -20,10 +20,14 @@ You can set the `platform` key to a list of `Windows`, `Unix` and `Mac` to enabl
 
 ## keys
 These are the possible keys (keys without default values must be provided):
- * `name` - The name of the package, should be unique
- * `version` *(default: `v0.0.0`)* - The version of the package
- * `description` *(default: `no description`)* - Short description of the package
- * `build-dir` *(default: `build`) - Destination directory of the build   
+ * `name`  
+The name of the package, should be unique
+ * `version` *(default: `v0.0.0`)*   
+The version of the package
+ * `description` *(default: `no description`)*  
+Short description of the package
+ * `build-dir` *(default: `build`)  
+Destination directory of the build   
 _**WARNING** do not set this to the project root, since upm may delete the build directory i.e. the package itself! (that's why upm might forbid doing that)_
  * `build` *(default: `scripts/build.*`)*  
 The path to the script to be invoked on `upm build`. Gets two arguments: the package path, the destination path. **The script must only output to the destination path rather than altering the package path**
