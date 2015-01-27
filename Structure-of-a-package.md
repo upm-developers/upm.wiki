@@ -21,13 +21,16 @@ You can set the `platform` key to a list of `Windows`, `Unix` and `Mac` to enabl
 ## keys
 These are the possible keys (keys without default values must be provided):
  * `name`  
-The name of the package, should be unique
+The name of the package, should be unique  
 ***
  * `version` *(default: `v0.0.0`)*   
-The version of the package
+The version of the package  
 ***
  * `description` *(default: `no description`)*  
-Short description of the package
+Short description of the package  
+
+***
+
 ***
  * `build-dir` *(default: `build`)  
 Destination directory of the build   
