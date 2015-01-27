@@ -1,30 +1,32 @@
 upm will let you decide how you want to structure your package, it makes as few restrictions as possible.  
-However, it somehow *has* to read your package, so here are the rules you can't change:  
-  1. Create a file called `.upm-package-meta` in the root of your package.  
+However, it somehow *has* to read your package, so you have to do **one of these**:  
+  1. Create a script called `.upm-package-load.*` in the root of your package. **OR**:
+  2. Create a config file called `.upm-package-meta`
 
-The file only consists of key-value-bindings:  
-```
-key: value  
-key2: value
-```  
+## `.upm-package-meta` file
+This file contains information about this package and its structure
 
-## Values
-The types of values the key can have are:
- * **Strings** - Example: `key: string with spaces without quotes`
- * **Lists** - Example: `key: this is one element, this another`
-To get the value of a key, precede the key name by a dollar sign (`$`).
-To use the dollar sign literally, double it (`$$` -> `$`)
+For every line there is one key-value-binding of the form:  
+`key: value`
 
-## Platforms
-You can set the `platform` key to a list of `Windows`, `Unix` and `Mac` to enable the following bindings only for the given platform[s]. 
+## The main script
+TODO: when is it invoked? on `upm move`?
 
-## keys
-These are the possible keys (keys without default values must be provided):
+The `.upm-package-load.*` is the main script. It is used to dynamically generate the `.upm-package-meta` file.
 
-***
+Before calling the main script, upm will put some predefined values into the file which the main script can use. The main script must put everything it wants to pass to upm to this file.
 
- * `name`  
-The name of the package, should be unique  
+## No main script
+If there is no main script, upm just uses `.upm-package-meta` as it is.
+
+## Keys written by upm
+These keys will be put into `.upm-package-meta` before calling the main script:
+ * `platform`: either `Windows`, `Unix` or `Mac` according to the platform the package is loaded in.
+ * `package-path`: the path to the package
+
+## Keys read by upm
+ * `name` *(default: name of package directory)*
+The name of the package, should be unique.  
 
 ***
 
