@@ -25,6 +25,9 @@ These are the possible keys (keys without default values must be provided):
 The path to the script to be invoked on `upm build`. Gets two arguments: the package path, the destination path. **The script must only output to the destination path rather than altering the package path**
  * `install` *(default: scripts/install.\*)* 
  The path to the script to be invoked on `upm install`. Gets two arguments: the package path, the destination path. **The script must only output to the destination path rather than altering the package path**
+ * `test-result` *(default: scripts/test-result)*
+ * `test` *(default: scripts/test.\*)*  
+Invoked on `upm test`. Return `0` on success, anything else on failure. Write into file given by the key `test-result` to return a message.
  * `run` *(default: scripts/run.\*)*  
  Makes package runnable if it exists. If it does not exists, this package is treated as a library. Is invoked on `upm run`, gets installation path as argument.
  * `dep.build` *(default: )* - List of identifiers of packages this package depends on while building
