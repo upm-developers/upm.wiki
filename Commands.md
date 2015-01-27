@@ -1,57 +1,34 @@
 ## For the users
 
-### Building
-Command: `build`
+**`get <package-name>`**  
+Will search all registered serves for `package-name` and download it into a temporary directory. 
+It is accessible by `package-name` on this computer now.
 
-The building process will prepare the code and spit out a library or program.
-upm will also allow prebuilt binaries and use those if they exist (and match the platform).
-If the package does not exist, it will be `get`'d.
-If the package is packaged, it will be unpacked.
-Will run `dep` if necessary.
+**`build-dep <package-name>`**  
+Will `install` all build dependencies of the package matching `package-name`.
 
-### Dependencies
-Command: `dep`
+**`build <package-name>`**  
+Builds the package matching `package-name` using a script provided by the package, which usually consists of compiling and linking or building documents, into a temporary directory.  
+upm will also allow prebuilt binaries and use those if they exist and match the platform.
+Will run `build-dep` if necessary.
 
-Will `install` all dependencies to their respective directories.
-These can be specified by the package or will be put into `dep/<package-name>`.
+**`run <package-name>`**  
+Will run the `build`'d package matching `package-name` if a program.
 
-### Testing
-Command: `test`
+**`test <package-name>`**  
+Will run a test provided by the `build`'d package matching `package-name`.
 
-Will test if the project was built successfully.
-If the project has not been `build`'d yet, it will be done beforehand.
+**`install <package-name>`**  
+Will install the `build`'d package matching `package-name`.
+Will also `test` the package if possible.
 
-### Getting
-Command: `get`
-
-Will copy a package to a location (given by parameter or working directory) from another directory on your computer or from a server.
-
-### Installing
-Command: `install`
-
-Will install a built package in a specific location or globally.
-If the package has not been `build`'d, it will be built.
-The unpacked package can be `remove`d afterwards.
-
-### Uninstalling
-Command: `uninstall`
-
-Will uninstall an `install`'d package.
-
-### Removing
-Command: `remove`
-
-Will safely remove a package (whether it is packaged or not).
-Will only remove the result of `get` or `unpack`
+**`remove <package-name>`**  
+Will remove the package matching `package-name`.
 
 ## For the packagers
 
-### Packaging
-Command: `pack`
+**`pack <path>`**   
+Will package the project at `path` and make it available to this computer.
 
-Will compress the project to a handy file.
-
-### Unpacking
-Command: `unpack`
-
-Will unpack a package (Doh!).
+**`unpack <package-name> <to>`**  
+Will unpack the package matching `package-name` to `to`.
