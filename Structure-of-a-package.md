@@ -10,7 +10,7 @@ key2: value
 
 ## Values
 The types of values the key can have are:
- * **Strings** - Example: `key: string with spaces without quotes
+ * **Strings** - Example: `key: string with spaces without quotes`
  * **Lists** - Example: `key: this is one element, this another`
 
 ## Platforms
