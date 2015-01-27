@@ -1,0 +1,1 @@
+When your project depends on another package, it simply means that you want upm to install that package into a folder (should follow a convention).
