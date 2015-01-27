@@ -4,6 +4,7 @@ However, it somehow *has* to read your package, so here are the rules you can't 
 
 The file only consists of key-value-bindings:  
 `key: value  
+
 key2: value`  
 
 ## Values
