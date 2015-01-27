@@ -1,34 +1,42 @@
 ## For the users
 
-**`get <package-name>`**  
-Will search all registered serves for `package-name` and download it into a temporary directory. 
-It is accessible by `package-name` on this computer now.
+**`get <package-identifier>`**  
+Will search all registered servers for the **global** `package-identifier` and download it into a temporary directory. 
+It is accessible by `package-identifier` on this computer now.
 
-**`build-dep <package-name>`**  
-Will `install` all build dependencies of the package matching `package-name`.
+**`build-dep <package-identifier>`**  
+Will `install` all build dependencies of the package matching `package-identifier`.
 
-**`build <package-name>`**  
-Builds the package matching `package-name` using a script provided by the package, which usually consists of compiling and linking or building documents, into a temporary directory.  
+**`run-dep <package-identifier>`**
+Will `install` all runtime dependencies of the package matching `package-identifier`.
+
+**`build <package-identifier>`**  
+Builds the package matching `package-identifier` using a script provided by the package, which usually consists of compiling and linking or building documents.  
 upm will also allow prebuilt binaries and use those if they exist and match the platform.
-Will run `build-dep` if necessary.
+Will run `build-dep` beforehand and `run-dep` afterwards if necessary.
 
-**`run <package-name>`**  
-Will run the `build`'d package matching `package-name` if a program.
+**`run <package-identifier>`**  
+Will run the `build`'d package matching `package-identifier` if a program.
 
-**`test <package-name>`**  
-Will run a test provided by the `build`'d package matching `package-name`.
+**`test <package-identifier>`**  
+Will run a test provided by the `build`'d package matching `package-identifier`.
 
-**`install <package-name>`**  
-Will install the `build`'d package matching `package-name`.
+**`install <package-identifier>`**  
+Will run the install script of the `build`'d package matching `package-identifier`.
 Will also `test` the package if possible.
 
-**`remove <package-name>`**  
-Will remove the package matching `package-name`.
+*Note: when the package is global, the install will be global, too, but not in the upm way, but the *global* global way.
+(e.g. globally installed libraries can be used from outside of upm)*
+
+**`remove [(-l | --local)] <package-identifier>`**  
+Will remove the package matching `package-identifier`.  
+If the package is local, upm will check if the package *is* a upm package, and after that,
+if neither of -l or --local is given, it will ask if you *really* want to do that.
 
 ## For the packagers
 
-**`pack <path>`**   
-Will package the project at `path` and make it available to this computer.
+**`pack <package-ident>`**   
+Will package the project at the *local* `package-ident` and make it available to this computer.
 
-**`unpack <package-name> <to>`**  
-Will unpack the package matching `package-name` to `to`.
+**`unpack <package-identifier> <to>`**  
+Will unpack the package matching the *global* `package-identifier` to `to`.
