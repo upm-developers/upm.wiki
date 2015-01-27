@@ -5,8 +5,8 @@ There are three different "scopes" of a package:
  * external
 
 You know where your local package is. You put it there. It's just a directory.  
-Global packages, however, are maintained by upm, you don't know where they are.  
-External packages are global packages which can exist on a different computer.
+Global packages, however, are maintained by upm, and are put into [Archives](https://github.com/m-bra/upm/wiki/Archives).
+External packages are global packages which are not in the default Archive.
 
 ## Identifiers for global packages
 When you want to tell upm that it should operate on a global package you give it an **identifier**. However, upm has to make sure there is exactly one package that matches the identifier. This is important because there can be many packages at global scope. That's why there are some rules concerning this.
