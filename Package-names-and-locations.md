@@ -11,7 +11,7 @@ External packages are global packages which can exist on a different computer.
 ## Identifiers for global packages
 When you want to tell upm that it should operate on a global package you give it an **identifier**. However, upm has to make sure there is exactly one package that matches the identifier. This is important because there can be many packages at global scope. That's why there are some rules concerning this.
 
-Each package has an **owner**, a **name**, and a version.  
+Each package has an **owner**, a **name**, and a **version**.  
 An identifier consists of the name and optionally the owner and/or version of the package.  
 The syntax of an identifier is: `[<owner>/]name[@<version>]`.
 
