@@ -1,6 +1,6 @@
 upm will let you decide how you want to structure your package, it makes as few restrictions as possible.  
 However, it somehow *has* to read your package, so here are the rules you can't change:  
- 1. Create a file called `.upm-package-meta` in the root of your package.
+ 1. Create a file called `.upm-package-meta` in the root of your package.  
 The file only consists of key-value-bindings:
 `key: value  
 key2: value`  
