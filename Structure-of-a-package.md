@@ -21,9 +21,12 @@ These are the possible keys (keys without default values must be provided):
  * `name` - The name of the package, should be unique
  * `version` *(default: v0.0.0)* - The version of the package
  * `description` *(default: no description)* - Short description of the package
- * `build` *(default: scripts/build.*)* - The path to the script to be invoked on `upm build`. Gets two arguments: the package path, the destination path. **The script must only output to the destination path rather than altering the package path**
- * `install` *(default: scripts/install.*)* - The path to the script to be invoked on `upm install`. Gets two arguments: the package path, the destination path. **The script must only output to the destination path rather than altering the package path**
- * `run` *(default: scripts/run.*)* - Makes package runnable if it exists. If it does not exists, this package is treated as a library. Is invoked on `upm run`, gets installation path as argument.
+ * `build` *(default: scripts/build.*)*  
+- The path to the script to be invoked on `upm build`. Gets two arguments: the package path, the destination path. **The script must only output to the destination path rather than altering the package path**
+ * `install` *(default: scripts/install.*)* 
+ - The path to the script to be invoked on `upm install`. Gets two arguments: the package path, the destination path. **The script must only output to the destination path rather than altering the package path**
+ * `run` *(default: scripts/run.*)*  
+- Makes package runnable if it exists. If it does not exists, this package is treated as a library. Is invoked on `upm run`, gets installation path as argument.
  * `dep.build` *(default: )* - List of identifiers of packages this package depends on while building
  * `dep.run` *(default: )* - List of identifiers of packages this package depends on while running
 
