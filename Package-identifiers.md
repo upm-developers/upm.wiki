@@ -13,17 +13,33 @@ If you leave out some information, multiple package can fit to the identifier (o
 The syntax of an identifier is: `[<group>/]<name>[<op><version>]`.  
 
 ## Versions
-Where op can be:  
+Where <op> can be:  
  * `@` - matches the exact version
  * `>` - matches versions above, excluding denoted version
  * `>=` - matches version above, including denoted version
  * `<` - matches versions below, excluding denoted version
  * `<=` - matches version below, including denoted version  
 
-The version has to be a list separated by dots, where each element is a sequence of numbers and letters, and optionally followed by a hyphen with a text (the "**hyphen text**" following.
-Right: `12.5.a`, `12`, `A.1.0`, `1.2.b-debug`  
+Special case: `<version-from><op><version-to>` for ranges:
+For <op>:
+ * `-` - matches all versions between the two, inclusive
+ * `-<` - matches all versions in between, excluding <version-to> (because of `<`, see above)
+ * `>-` - matches all versions in between, excluding <version-from>
+ * `>-<` - matches all versions in between, excluding both.
 
-`?` acts as a single character wildcard, whereas `*` acts as a greedy wildcard.  
-If no hyphen is specified, any hyphen-text will pass through the identifier.  
-If no hyphen-text is specified but there is a hyphen (as in `3.0-`), then only packages without hyphen text will pass. (E.g. `cmake@3.1.1-debug` will not pass through `cmake@3.1.1-` but `cmake@3.1.1`)
+The version has to be a list separated by dots, where each element is a sequence of numbers and letters, and optionally followed by a underscore with a text (the **flag**) following.
+Right: `12.5.a`, `12`, `A.1.0`, `1.2.b_debug`  
+ 
+If no flag is specified but there is a underscore (as in `3.0_`), then only packages without flags will pass.
+If no flag and underscore is specified, any flag will pass through the identifier.  
+For example: `cmake@3.1.1_debug` will not pass through `cmake@3.1.1_` but `cmake@3.1.1`
+
+
+### Wildcards
+
+`*` acts as a wildcard for an element in the number list of the version.  
+So `upm@0.1.1` and `upm@0.1.12` will match for `upm@0.1.*`, even if `12` is two characters.  
+You can also use limits as wildcards, for example `upm@0.1.13` will pass to `upm@0.1.>2`, whereas `upm@0.1.1` will not, because the last number is smaller. And `upm@0.2.1` will not pass either because the second number is different.  
+Possible operations are: `>`, `>=`, `<`, `<=`  
+You can also use range wildcards (with same range-sytax as above), e.g. `upm@0.2->4.?`.
 
