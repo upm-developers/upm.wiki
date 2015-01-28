@@ -23,8 +23,8 @@ Where <op> can be:
 Special case: `<version-from><op><version-to>` for ranges:
 For <op>:
  * `-` - matches all versions between the two, inclusive
- * `-<` - matches all versions in between, excluding <version-to> (because of `<`, see above)
- * `>-` - matches all versions in between, excluding <version-from>
+ * `-<` - matches all versions in between, excluding `<version-to>` (because of `<`, see above)
+ * `>-` - matches all versions in between, excluding `<version-from>`
  * `>-<` - matches all versions in between, excluding both.
 
 The version has to be a list separated by dots, where each element is a sequence of numbers and letters, and optionally followed by a underscore with a text (the **flag**) following.
