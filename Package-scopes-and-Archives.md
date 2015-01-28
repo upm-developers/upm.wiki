@@ -1,14 +1,11 @@
 ## Global packages
-Global packages are always stored in Archives.  
-Those archives are essentially locations where packages can go, but are maintained by upm and not viewable through upm. Thus, you can not view global packages directly but only reference them. 
- 
-### Default archive  
-Every installation of upm comes with an archive, so you already got one (If you installed upm (which is not possible now since it does not exist yet) anyways...)! It is called the *default archive*, it's the archive that exists with every installation of upm.
-The default archive is special: The installation of packages in this archive will (usually) occur in default paths (e.g. /usr/local/ on Unix) so that they can be used directly.
-Packages in Archives can't be viewed using upm and can be compressed.
-
-### Subarchives
-You can structure your archive with subarchives. You don't create them explicitly but just use them when you `copy` or `move` packages. 
+Global packages are maintained by upm.
+If you developed your package, you can simply give it to upm (speak: make global), and it will copy and hold it safe for you. You don't have to care where to put the package, and you can simply delete your package directory, if you want, upm still has the copy. If you install a package from a server, you don't have to worry about the location, just install it globally and let upm handle all the dirty stuff for ye. It may also compress packages to save space.  
+However, you can not edit global packages directly. That's why there are local packages:
 
 ## Local packages
-Local packages are maintained by you, thus you can edit them and move them just as you like. You can still call most upm commands on local packages. However, if you want to distribute them, you have to copy them to an archive.
+Local packages are maintained by you, thus you can edit them and move them just as you like. It's not the fault of upm when your local package gets suddenly deleted or moved! You can still call most upm commands on local packages. However, if you want to distribute them, you have to make them global.
+
+## Usage
+If you want to develop a package, create a local package, edit it, debug it, and so on. If you're done and want it to be safe, give it to upm. If you want to edit a global package, just ask upm to copy it to a local package.  
+If you want to download and use a package, install it globally. You don't care what stuff is in there.
