@@ -76,13 +76,13 @@ upm may infer this default directory if it knows the kind of the package.
 ***
 
  * `test-log` *(default: `scripts/test.log`)*
- * `test-script` *(default: `scripts/test.*`)*  
+ * `test-script` _(default: `scripts/test.*`)_  
 Script relative to package directory.
 Invoked on `upm test`. Should test if this package is able to run flawlessly and has been build properly. Return `0` if this package can be run, anything else on failure. Write into file given by the key `test-log` to return a message.
 
 ***
 
- * `run-script` *(default: `run.*`)*  
+ * `run-script` _(default: `run.*`)_  
  Path to run script relative to install directory.
  Makes package runnable if it exists. If it does not exists, this package is treated as a library. It has to be able to run in an install directory only i.e. the build directory, that does also mean that it has to be generated into the build directory so that it will copy with the install. Is invoked on `upm run`.
 
