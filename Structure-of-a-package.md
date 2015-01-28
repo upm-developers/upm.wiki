@@ -9,7 +9,8 @@ The meta file (`.upm-package-meta`) contains information about the package its l
 
 It has a very basic syntax:  
 For every line there is one key-value-binding of the form:  
-`key: value`
+`key: value`  
+Whitespace in both key and value will be trimmed.
 
 ## The main script
 The `.upm-package-load.*` is the main script. It is used to dynamically generate the meta file .
