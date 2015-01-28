@@ -13,7 +13,7 @@ If you leave out some information, multiple package can fit to the identifier (o
 The syntax of an identifier is: `[<group>/]<name>[<op><version>]`.  
 
 ## Versions
-Where <op> can be:  
+Where `<op>` can be:  
  * `@` - matches the exact version
  * `>` - matches versions above, excluding denoted version
  * `>=` - matches version above, including denoted version
