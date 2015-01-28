@@ -46,7 +46,7 @@ Will fail if package is global but `-l` or `--local` is given.
 After that, upm will check if the package *is* a upm package using `verify`.
 
 **`copy [(-f | --force)] <package-ident-from> <package-ident-to>`**  
-Copies the package matching `package-ident-from` so that the second copy matches `package-ident-to.  
+Copies the package matching `package-ident-from` so that the second copy matches `package-ident-to`.  
 If `package-ident-to` has a matching package, the command will only execute when either `-f` or `--force` is listed.
 If `package-ident-to` is not complete, the omitted information will be taken by `package-ident-from`.  
 For example: `copy gcc@4.8 @4.9` will copy to `gcc@4.9`
