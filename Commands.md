@@ -1,5 +1,6 @@
 **`get [--any | --one] <package-identifier>`**  
 Will search all registered servers for the **global** `package-identifier` and make it available globally with `copy`.  
+`load`s the new package on your system.  
 If the version is not specified, the highest will be chosen.  
 If there are multiple packages and `--any` is given, the first will be taken.  
 Otherwise, the command will let you choose the server to download from or fail if `--one` is given.
@@ -19,7 +20,8 @@ TODO which directories?
 Builds the package matching `package-identifier` using the build script provided by the package, which usually consists of compiling and linking or building documents.  
 upm will also allow prebuilt binaries and use those if they exist and match the platform.
 Runs `install-run-dep` afterwards if necessary.
-Runs `verify` beforehand.
+Runs `verify` beforehand.  
+`load`s if necessary.
 
 **`run <package-identifier>`**  
 Will run the package matching `package-identifier` if a program.  
