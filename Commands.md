@@ -5,7 +5,7 @@ If the version is not specified, the highest will be chosen.
 If there are multiple packages and `--any` is given, the first will be taken.  
 Otherwise, the command will let you choose the server to download from or fail if `--one` is given.
 
-**`load <package-identifier>`**
+**`load <package-identifier>`**  
 Will run the main script of the package matching `package-identifier`, if any.  
 That means it updates the meta data of the package.
 
