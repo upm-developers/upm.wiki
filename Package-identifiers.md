@@ -20,8 +20,8 @@ Where <op> can be:
  * `<` - matches versions below, excluding denoted version
  * `<=` - matches version below, including denoted version  
 
-Special case: `<version-from><op><version-to>` for ranges:
-For <op>:
+Special case: `<version-from><op><version-to>` for ranges.
+For `<op>`:
  * `-` - matches all versions between the two, inclusive
  * `-<` - matches all versions in between, excluding `<version-to>` (because of `<`, see above)
  * `>-` - matches all versions in between, excluding `<version-from>`
