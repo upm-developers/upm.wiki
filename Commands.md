@@ -21,7 +21,7 @@ Builds the package matching `package-identifier` using the build script provided
 upm will also allow prebuilt binaries and use those if they exist and match the platform.
 Runs `install-run-dep` afterwards if necessary.
 Runs `verify` beforehand.  
-`load`s if necessary.
+`load`s if no meta file exists.
 
 **`run <package-identifier>`**  
 Will run the package matching `package-identifier` if a program.  
@@ -29,11 +29,13 @@ Runs `build` if necessary.
 
 **`test <package-identifier>`**  
 Runs the test script of the package matching `package-identifier`.  
-Returns whether the package has been built properly and whether it is able to run.
+Returns whether the package has been built properly and whether it is able to run.  
+If no test script is given, it succeeds.
 
-**`verify <package-identifier>`**
+**`verify <package-identifier>`**  
 Tests whether this is a valid package. In other words, whether you can call any command on this package (not to confuse with `test`, which tests if a package is runnable).  
-Additionally, it runs the verify script of the package, if it exists.
+Additionally, it runs the verify script of the package, if it exists.  
+`load`s if no meta file exists.
 
 **`install <package-identifier> [<path>]`**  
 Copies the built files to <path>, if none is given, to the default paths.
@@ -51,7 +53,8 @@ After that, upm will check if the package *is* a upm package using `verify`.
 Copies the package matching `package-ident-from` so that the second copy matches `package-ident-to`.  
 If `package-ident-to` has a matching package, the command will only execute when either `-f` or `--force` is listed.
 If `package-ident-to` is not complete, the omitted information will be taken by `package-ident-from`.  
-For example: `copy gcc@4.8 @4.9` will copy to `gcc@4.9`
+For example: `copy gcc@4.8 @4.9` will copy to `gcc@4.9`  
+Will `load` the new package at `<package-ident-to>` e.g. the newly created package.
 
 Use to make local packages global or copy packages between archives.  
 For example: `copy clang ./` will copy clang to `./clang`, e.g. right in front of you :smile:.
