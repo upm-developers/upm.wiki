@@ -1,6 +1,6 @@
 [Home](https://github.com/m-bra/upm/wiki)  
 [Syntax](https://github.com/m-bra/upm/wiki/Syntax)  
-[Package scopes and Archives](https://github.com/m-bra/upm/wiki/Package-scopes-and-Archives)  
+[Package scopes](https://github.com/m-bra/upm/wiki/Package-scopes-and-Archives)  
 [Package identifiers](https://github.com/m-bra/upm/wiki/Package-identifiers)  
 [Dependencies](https://github.com/m-bra/upm/wiki/Dependencies)  
 [Commands](https://github.com/m-bra/upm/wiki/Commands)   
