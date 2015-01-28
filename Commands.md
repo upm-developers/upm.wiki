@@ -1,55 +1,53 @@
+**`run <package-identifier>`**  
+
+Will run the package matching `package-identifier` if a program.  
+Runs `build` if necessary.
+
+**`install [--no-get] <package-identifier> [<path>]`**  
+
+Copies the built files to <path>, if none is given, to the default paths.  
+TODO: default paths might depend on the language of the package. When which default path and why?  
+Where built files are the contents of the build directory specified by the meta file (`<package-path>/build` by default).
+Will also `test` the package if possible.
+Will `get` if the package is not found on your computer unless `--no-get` is specified.
+
 **`get [--any | --one] <package-identifier>`**  
+
 Will search all registered servers for the **global** `package-identifier` and make it available globally with `copy`.  
 `load`s the new package on your system.  
 If the version is not specified, the highest will be chosen.  
 If there are multiple packages and `--any` is given, the first will be taken.  
 Otherwise, the command will let you choose the server to download from or fail if `--one` is given.
 
-**`load <package-identifier>`**  
-Will run the main script of the package matching `package-identifier`, if any.  
-That means it updates the meta data of the package.
+**`remove [(-l | --local)] <package-identifier>`**  
 
-**`install-pkg-dep <package-identifier>`**  
-Will `install` all package dependencies of the package matching `package-identifier` to their respective directories.
-
-**`install-run-dep <package-identifier>`**
-Will `install` all runtime dependencies of the package matching `package-identifier`  to their respective directories.
-TODO which directories?
+Removes the package matching `package-identifier`.  
+Will fail if package is local but neither of `-l` or `--local` is given.  
+Will fail if package is global but `-l` or `--local` is given.  
+After that, upm will check if the package *is* a upm package using `verify`.
 
 **`build <package-identifier>`**  
+
 Builds the package matching `package-identifier` using the build script provided by the package, which usually consists of compiling and linking or building documents.  
 upm will also allow prebuilt binaries and use those if they exist and match the platform.
 Runs `install-run-dep` afterwards if necessary.
 Runs `verify` beforehand.  
 `load`s if no meta file exists.
 
-**`run <package-identifier>`**  
-Will run the package matching `package-identifier` if a program.  
-Runs `build` if necessary.
-
 **`test <package-identifier>`**  
+
 Runs the test script of the package matching `package-identifier`.  
 Returns whether the package has been built properly and whether it is able to run.  
 If no test script is given, it succeeds.
 
 **`verify <package-identifier>`**  
+
 Tests whether this is a valid package. In other words, whether you can call any command on this package (not to confuse with `test`, which tests if a package is runnable).  
 Additionally, it runs the verify script of the package, if it exists.  
 `load`s if no meta file exists.
 
-**`install <package-identifier> [<path>]`**  
-Copies the built files to <path>, if none is given, to the default paths.
-TODO: default paths might depend on the language of the package. When which default path and why?
-Where built files are all files in the build directory specified by the meta file (`<package-path>/build` by default).
-Will also `test` the package if possible.
-
-**`remove [(-l | --local)] <package-identifier>`**  
-Removes the package matching `package-identifier`.  
-Will fail if package is local but neither of `-l` or `--local` is given.  
-Will fail if package is global but `-l` or `--local` is given.  
-After that, upm will check if the package *is* a upm package using `verify`.
-
 **`copy [(-f | --force)] <package-ident-from> <package-ident-to>`**  
+
 Copies the package matching `package-ident-from` so that the second copy matches `package-ident-to`.  
 If `package-ident-to` has a matching package, the command will only execute when either `-f` or `--force` is listed.
 If `package-ident-to` is not complete, the omitted information will be taken by `package-ident-from`.  
@@ -59,5 +57,20 @@ Will `load` the new package at `<package-ident-to>` e.g. the newly created packa
 Use to make local packages global or copy packages between archives.  
 For example: `copy clang ./` will copy clang to `./clang`, e.g. right in front of you :smile:.
 
-**`move [(-f | --force)] <package-ident-from> <package-ident-to>`**   
+**`move [(-f | --force)] <package-ident-from> <package-ident-to>`**  
+ 
 Same effect as `copy` and `remove [--local] <package-ident-from>` afterwards.
+
+**`load <package-identifier>`**  
+
+Will run the main script of the package matching `package-identifier`, if any.  
+That means it updates the meta data of the package.
+
+**`install-pkg-dep <package-identifier>`**  
+
+Will `install` all package dependencies of the package matching `package-identifier` to their respective directories.
+
+**`install-run-dep <package-identifier>`**
+
+Will `install` all runtime dependencies of the package matching `package-identifier`  to their respective directories.
+TODO which directories?
