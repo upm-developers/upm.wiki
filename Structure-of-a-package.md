@@ -42,19 +42,26 @@ Short description of the package
 
 ***
 
+ * `contact` *(default: ` `)*
+List of contact addresses (e.g. email, website...)
+
+***
+
+ * `kind` *(default: TODO)*
+The kind of the package (e.g. `python-library`).
+Should fit to form: "Package is a(n) <kind>"
+
+***
+
  * `build-dir` *(default: `build`)  
 Destination directory of the build   
 _**WARNING** do not set this to the project root, since upm may delete the build directory i.e. the package itself! (that's why upm might forbid doing that)_
 
 ***
 
- * `build` *(default: `scripts/build.*`)*  
-The path to the script to be invoked on `upm build`. Gets two arguments: the package path, the destination path. **The script must only output to the destination path rather than altering the package path**
-
-***
-
- * `install` *(default: `scripts/install.*`)* 
- The path to the script to be invoked on `upm install`. Gets two arguments: the package path, the destination path. **The script must only output to the destination path rather than altering the package path**
+ * `build-script` *(default: `scripts/build.*`)*  
+The path to the script to be invoked on `upm build`.
+ **The script should only change the build path rather than altering the package path**
 
 ***
 
@@ -62,22 +69,15 @@ The path to the script to be invoked on `upm build`. Gets two arguments: the pac
 
 ***
 
- * `force-install-dir` *(default: `off`)*
-Set to `yes`, `on` or `true` if the package should always be installed in the directory given by `install-dir`, even if it is in the default archive. Something else otherwise.
+ * `test-log` *(default: `scripts/test-log`)*
+ * `test-script` *(default: `scripts/test.*`)*  
+Invoked on `upm test`. Return `0` on success, anything else on failure. Write into file given by the key `test-log` to return a message.
 
 ***
 
- * `test-result` *(default: `scripts/test-result`)*
-
-***
-
- * `test` *(default: `scripts/test.*`)*  
-Invoked on `upm test`. Return `0` on success, anything else on failure. Write into file given by the key `test-result` to return a message.
-
-***
-
- * `run` *(default: `scripts/run.*`)*  
- Makes package runnable if it exists. If it does not exists, this package is treated as a library. Is invoked on `upm run`, gets installation path as argument.
+ * `run-script` *(default: `run.*`)*  
+ Path to run script relative to install directory.
+ Makes package runnable if it exists. If it does not exists, this package is treated as a library. Is invoked on `upm run`.
 
 ***
 
