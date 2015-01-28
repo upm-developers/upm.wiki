@@ -1,8 +1,8 @@
 **`get <package-identifier>`**  
 Will search all registered servers for the **global** `package-identifier` and copy it to your default archive.
 
-**`install-build-dep <package-identifier>`**  
-Will `install` all build dependencies of the package matching `package-identifier`.
+**`install-pkg-dep <package-identifier>`**  
+Will `install` all package dependencies of the package matching `package-identifier`.
 
 **`install-run-dep <package-identifier>`**
 Will `install` all runtime dependencies of the package matching `package-identifier`.
