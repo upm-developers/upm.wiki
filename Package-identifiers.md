@@ -6,9 +6,8 @@ If you have a relative path, begin your path with `./`.
 If you have an absolute path, begin your path with `/` on Unix or `X:` on Windows (with X being the disk).
 
 ## Identifiers for global packages
-Each package has an **archive path**, a **name**, and a **version**.  
-An identifier consists of the name and optionally the archive path and/or version of the package.  
-The archive path does not have to be complete, i.e. you may cut off at the beginning.
-The syntax of an identifier is: `[<archive path>/]name[@<version>]`.
+Each package has a **group**, a **name**, and a **version**.  
+An identifier consists of the name and optionally the group and/or version of the package.  
+The syntax of an identifier is: `[<group>/]<name>[@<version>]`.
 
 
