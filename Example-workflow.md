@@ -16,7 +16,8 @@ dep.run = libzip@9-11
 
 ### The user
 1. `$ upm get zip-gui`
-1. `$ upm run zip-gui`
-Or, if you don't want to keep the package itself:
+1. `$ upm run zip-gui`  
+Or, if you want to run directly:
 1. `$ upm install zip-gui`
-1. `$ zip-gui`
+1. `$ zip-gui`  
+The second method, however, is not safe, because you don't know whether the executable name is not `run-zip-gui` or something, you have to rely on the documentation in this moment.
