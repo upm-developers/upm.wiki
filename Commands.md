@@ -18,13 +18,35 @@ Will `get` if the package is not found on your computer unless `--no-get` is spe
 
 ***
 
-**`get [--any | --one] <package-identifier>`**  
+**`server add <server>`**
+Adds a server to the registered servers.
 
-Will search all registered servers for the **global** `package-identifier` and make it available globally with `copy`.  
-`load`s the new package on your system.  
-If the version is not specified, the highest will be chosen.  
-If there are multiple packages and `--any` is given, the first will be taken.  
-Otherwise, the command will let you choose the server to download from or fail if `--one` is given.
+***
+
+**`server remove <server>`**
+Removes a server to the registered servers.
+
+***
+
+**`server list`**
+Lists all registered servers.
+
+***
+
+**`search [--first | --one] [--all] [<servers>] <package-identifier>`**
+
+Search the given servers or all registered servers (if no server is given) for the global `package-identifier` and print all matching packages.  
+If `--first` is given, it will only print the first matching packages.  
+If `--one` is given, it will fail if there is not exactly one matching package.  
+Unless `--all` is given, it will print only the highest version for each package name.  
+
+***
+
+**`get [pass to _search_] <package-identifier>`**  
+
+`search`es for the package and `copy`s the result.
+
+Fails if no package is returned by `search` and lets you choose if multiple packages are returned.
 
 ***
 
