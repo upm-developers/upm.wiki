@@ -89,7 +89,8 @@ Invoked on `upm test`. Should test if this package is able to run flawlessly and
 ***
 
  * `dep.package` *(default: ` `)*   
-List of identifiers of packages this package depends on for existing as package.
+List of identifiers of packages this package depends on for existing as package.  
+The dependencies will be installed into `<package-dir>/dep` by default.  
 
 For Example:  
 When your build script is python and your main script is perl, you want to add both to dep.package
@@ -97,17 +98,23 @@ When your build script is python and your main script is perl, you want to add b
 ***
 
  * `dep.run` *(default: ` `)*  
-List of identifiers of packages this package depends on for running.
+List of identifiers of packages this package depends on for running.  
+The dependencies will be installed into `<build-dir>/dep` by default.
 
 For Example:
 When your build dynamically links to libzip, you want to add it to dep.run since you only need it for running.
 
 ***
 
+ * `dep.[(run | package).]<package-name>.path` *(default: see `dep.run` and `dep.package`)*  
+Specifies where to install the dependency package(s) matching `<package-name>`. You can denote whether it is a run or package dependency.
+
+***
+
 ## Script interpreters
 You can use any type of script you want (let it be perl, python, bash, windows batch (bad decision))...
 Thats why scripts have the ending `.*` in the docs.  
-To enable upm to call the scripts, add a shebang (or hashbang) line to your script on unix or associate the file type with the script interpreter.  
+To enable upm to call the scripts, add a shebang (or hashbang) line to your script on unix or associate the file type with the script interpreter if you're on windows.  
 And don't forget to add your script interpreters to your [package dependencies](https://github.com/m-bra/upm/wiki/Structure-of-a-package#keys-read-by-upm)!
 
 ## Subpackages
