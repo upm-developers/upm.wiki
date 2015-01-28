@@ -1,6 +1,5 @@
 **`get <package-identifier>`**  
-Will search all registered servers for the **global** `package-identifier` and download it into a temporary directory. 
-It is accessible by `package-identifier` on this computer now.
+Will search all registered servers for the **global** `package-identifier` and copy it to your default archive.
 
 **`install-build-dep <package-identifier>`**  
 Will `install` all build dependencies of the package matching `package-identifier`.
