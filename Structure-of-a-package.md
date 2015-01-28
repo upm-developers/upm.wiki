@@ -12,11 +12,11 @@ For every line there is one key-value-binding of the form:
 `key: value`
 
 ## The main script
-TODO: when is it invoked? on `upm move`?
-
 The `.upm-package-load.*` is the main script. It is used to dynamically generate the meta file .
 
-Before calling the main script, upm will read everything you have already put there. upm will then put some predefined values into the file which the main script can use. Then the main script is called which can put some bindings in the meta file.
+Before calling the main script, upm will read everything you have already put there. upm will then put some predefined values into the file which the main script can use. Then the main script is called which can put even more bindings in the meta file.  
+
+The main script gets called whenever the package moves its location. However, it may not be called if the package has been moved manually (if it is local).
 
 ## No main script
 If there is no main script, upm just uses the meta file as it is.
@@ -25,14 +25,15 @@ If there is no main script, upm just uses the meta file as it is.
 These keys will be put into the meta file before calling the main script:
  * `platform`: either `Windows`, `Unix` or `Mac` according to the platform the package is loaded in.
  * `package-path`: the path to the package
+ * `is-global`
 
 ## Keys read by upm
- * `name` *(default: name of package directory)*
+ * `name` *(default: name of package directory)*  
 The name of the package, should be unique.  
 
 ***
 
- * `version` *(default: `v0.0.0`)*   
+ * `version` *(default: `v0.0.0`)*  
 The version of the package  
 
 ***
@@ -49,35 +50,41 @@ List of contact addresses (e.g. email, website...)
 
  * `kind` *(default: TODO)*
 The kind of the package (e.g. `python-library`).
-Should fit to form: "Package is a(n) <kind>"
+Should fit to form: "Package is a(n) `<kind>`"
+Currently used for human reading.
 
 ***
 
- * `build-dir` *(default: `build`)  
-Destination directory of the build   
+ * `build-dir` *(default: `build`)*  
+Destination directory of the build relative to package directory.  
 _**WARNING** do not set this to the project root, since upm may delete the build directory i.e. the package itself! (that's why upm might forbid doing that)_
 
 ***
 
- * `build-script` *(default: `scripts/build.*`)*  
+ * `build-script` _(default: `scripts/build.*`)_  
+Script relative to package directory.
 The path to the script to be invoked on `upm build`.
+Should put all the files into `<build-dir>` so that they can be used. They have to self-contained, e.g. independent from the package.
  **The script should only change the build path rather than altering the package path**
 
 ***
 
- * `install-dir` *(default: `install/`)*
+ * `default-install-dir` *(default: some default path)*  
+Where the package will be installed by default (e.g. when no location is given to `upm install`).
+upm may infer this default directory if it knows the kind of the package.
 
 ***
 
- * `test-log` *(default: `scripts/test-log`)*
+ * `test-log` *(default: `scripts/test.log`)*
  * `test-script` *(default: `scripts/test.*`)*  
-Invoked on `upm test`. Return `0` on success, anything else on failure. Write into file given by the key `test-log` to return a message.
+Script relative to package directory.
+Invoked on `upm test`. Should test if this package is able to run flawlessly and has been build properly. Return `0` if this package can be run, anything else on failure. Write into file given by the key `test-log` to return a message.
 
 ***
 
  * `run-script` *(default: `run.*`)*  
  Path to run script relative to install directory.
- Makes package runnable if it exists. If it does not exists, this package is treated as a library. Is invoked on `upm run`.
+ Makes package runnable if it exists. If it does not exists, this package is treated as a library. It has to be able to run in an install directory only i.e. the build directory, that does also mean that it has to be generated into the build directory so that it will copy with the install. Is invoked on `upm run`.
 
 ***
 
