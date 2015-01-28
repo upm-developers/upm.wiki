@@ -47,6 +47,14 @@ Runs `verify` beforehand.
 
 ***
 
+**`clean <package-identifier>`**
+
+Deletes the build directory of the package.
+
+Use before publishing if you don't want prebuilt packages.
+
+**
+
 **`test <package-identifier>`**  
 
 Runs the test script of the package matching `package-identifier`.  
@@ -100,4 +108,3 @@ Will `install` all package dependencies of the package matching `package-identif
 Will `install` all runtime dependencies of the package matching `package-identifier`  to their respective directories.
 
 ***
-TODO which directories?
