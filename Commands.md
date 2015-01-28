@@ -1,5 +1,5 @@
-
-***
+Commands
+========
 
 **`run <package-identifier>`**  
 
@@ -53,7 +53,7 @@ Deletes the build directory of the package.
 
 Use before publishing if you don't want prebuilt packages.
 
-**
+***
 
 **`test <package-identifier>`**  
 
