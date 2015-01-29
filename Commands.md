@@ -16,6 +16,15 @@ Where built files are the contents of the build directory specified by the meta 
 Will also `test` the package if possible.
 Will `get` if the package is not found on your computer unless `--no-get` is specified.
 
+**`uninstall <package-identifier>`**
+Uninstalls package. Exact strategy unclear in the moment (TODO).  
+Problems:
+  - you have to associate an install directory with each package when it is installed globally, is this ok?
+  - may lead to confusion with `remove`. How about `remove` will always `uninstall` by itself (->remove explicit command)
+  - got to remember which files got installed. what if files where removed and now new files are there in place of them? theyll be deleted though not installed by package. -> you can't control that.
+=> HOW ABOUT NOT HAVING GLOBAL INSTALLS AT ALL SINCE THEY ARE OUTSIDE OF UPM'S FULL CONTROL
+-> Problem: no default location. :(
+
 ***
 
 **`server add <server>`**
