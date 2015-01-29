@@ -76,6 +76,12 @@ upm may infer this default directory if it knows the kind of the package.
 
 ***
 
+ * `install-script` *(default: ` `)*
+Has install directory as argument, has to copy all the necessary files.  
+Normally, all the contents of `build`, but with the install script you can leave out some unnecessary files (e.g. temporary build files which should not be deleted so that they can be reused).
+
+***
+
  * `test-log` *(default: `scripts/test.log`)*
  * `test-script` _(default: `scripts/test.*`)_  
 Script relative to package directory.
