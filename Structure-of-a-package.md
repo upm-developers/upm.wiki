@@ -1,5 +1,3 @@
-Test
-
 upm will let you decide how you want to structure your package, it makes as few restrictions as possible.  
 However, it somehow *has* to read your package, so you have to do at least one of these:  
   1. Create a script called `.upm-package-load.*` in the root of your package.  
