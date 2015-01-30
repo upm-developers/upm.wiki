@@ -10,7 +10,7 @@ Runs `build` if necessary.
 
 **`install [--no-get] <package-identifier> [<path>]`**  
 
-Copies the built files to <path>, if none is given, to the default paths.  
+Copies the built files to `<path>`, if none is given, to the default paths.  
 TODO: default paths might depend on the language of the package. When which default path and why?  
 Where built files are the contents of the build directory specified by the meta file (`<package-path>/build` by default).
 Will also `test` the package if possible.
@@ -65,6 +65,11 @@ Removes the package matching `package-identifier`.
 Will fail if package is local but neither of `-l` or `--local` is given.  
 Will fail if package is global but `-l` or `--local` is given.  
 After that, upm will check if the package *is* a upm package using `verify`.
+
+***
+
+**`link <package-ident-from> [<package-ident-from2> [...]] <package-ident-to>`**  
+Creates a package `<package-ident-to>`, which acts like a normal package but links to one or more packages.
 
 ***
 
