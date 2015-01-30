@@ -16,7 +16,7 @@ The package-info is used to save the information about a package in a file (for 
 versions:  
 `<version>{<url1>|<url2>|…}`
 
-Servers have a list of other servers for interchanging all the information they have. When a information in a server is modified, it notifies all the servers in its list.
+Servers have a list of other servers for interchanging all the information they have. When information in a server is modified, it notifies all the servers in its list.
 
 Possible modifications:
 
