@@ -120,6 +120,17 @@ For example: `copy clang ./` will copy clang to `./clang`, e.g. right in front o
 
 ***
 
+**`download ...`**  
+Does the same as `copy` but ensures that the package will be copied from a foreign server to this computer.
+
+***
+
+**`upload ...`**  
+Does the same as `copy` but ensures that the package will be copied from this computer to a foreign server.
+
+
+***
+
 **`move [(-f | --force)] <package-ident-from> <package-ident-to>`**  
  
 Same effect as `copy` and `remove [--local] <package-ident-from>` afterwards.
