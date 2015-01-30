@@ -9,6 +9,8 @@ The upm server don’t save the packages but the location and the important info
 
 
 ## Save-String
+The save string is used to save the information about a package in a file (for example after a crash and/or a server restart) or to send it to a server or upm client.
+
 \<name>|{\<version1\>|\<version2\>|…}|\<hashPass\>
 
 versions:
