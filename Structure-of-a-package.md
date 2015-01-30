@@ -56,29 +56,9 @@ Currently used for human reading.
 
 ***
 
- * `build-dir` *(default: `build`)*  
-Destination directory of the build relative to package directory.  
-_**WARNING** do not set this to the project root, since upm may delete the build directory i.e. the package itself! (that's why upm might forbid doing that)_
-
-***
-
- * `build-script` _(default: `scripts/build.*`)_  
-Script relative to package directory.
-The path to the script to be invoked on `upm build`.
-Should put all the files into `<build-dir>` so that they can be used. They have to self-contained, e.g. independent from the package.
- **The script should only change the build path rather than altering the package path**
-
-***
-
- * `default-install-dir` *(default: some default path)*  
-Where the package will be installed by default (e.g. when no location is given to `upm install`).
-upm may infer this default directory if it knows the kind of the package.
-
-***
-
- * `install-script` *(default: ` `)*
-Has install directory as argument, has to copy all the necessary files.  
-Normally, all the contents of `build`, but with the install script you can leave out some unnecessary files (e.g. temporary build files which should not be deleted so that they can be reused).
+ * `install-script` *(default: `scripts/install.*`)*
+See Command `upm install`.  
+Path relative to package root.
 
 ***
 
@@ -89,32 +69,14 @@ Invoked on `upm test`. Should test if this package is able to run flawlessly and
 
 ***
 
- * `run-script` _(default: `run.*`)_  
- Path to run script relative to install directory.
- Makes package runnable if it exists. If it does not exists, this package is treated as a library. It has to be able to run in an install directory only i.e. the build directory, that does also mean that it has to be generated into the build directory so that it will copy with the install. Is invoked on `upm run`.
+ * `run-script` _(default: `scripts/run.*`)_  
+Will be invoked on `upm run`.
+Path relative to package root.
 
 ***
 
- * `dep.package` *(default: ` `)*
-List of identifiers of packages this package depends on for existing as package.  
-The dependencies will be installed into `<package-dir>/dep` by default.  
-
-For Example:  
-When your build script is python and your main script is perl, you want to add both to dep.package
-
-***
-
- * `dep.run` *(default: ` `)*  
-List of identifiers of packages this package depends on for running.  
-The dependencies will be installed into `<build-dir>/dep` by default.
-
-For Example:
-When your build dynamically links to libzip, you want to add it to dep.run since you only need it for running.
-
-***
-
- * `dep.[(run | package).]<package-name>.path` *(default: see `dep.run` and `dep.package`)*  
-Specifies where to install the dependency package(s) matching `<package-name>`. You can denote whether it is a run or package dependency.
+ * `main-script-dep`  
+The dependency of the main script. Must be `upm run`nable.
 
 ***
 

@@ -1,29 +1,22 @@
 Commands
 --------
 
-**`run <package-identifier>`**  
+**`run <package-identifier> <args>`**  
 
-Will run the package matching `package-identifier` if a program.  
-Runs `build` if necessary.
+Executes the run script of the package matching `package-identifier` if a program.  
 
 ***
 
 **`install [--no-get] <package-identifier> [<path>]`**  
 
-Copies the built files to `<path>`, if none is given, to the default paths.  
-TODO: default paths might depend on the language of the package. When which default path and why?  
-Where built files are the contents of the build directory specified by the meta file (`<package-path>/build` by default).
+Executes the install script of the package, passes `<path>` if it is given.
 Will also `test` the package if possible.
 Will `get` if the package is not found on your computer unless `--no-get` is specified.
 
 **`uninstall <package-identifier>`**
-Uninstalls package. Exact strategy unclear in the moment (TODO).  
-Problems:
-  - you have to associate an install directory with each package when it is installed globally, is this ok?
-  - may lead to confusion with `remove`. How about `remove` will always `uninstall` by itself (->remove explicit command)
-  - got to remember which files got installed. what if files where removed and now new files are there in place of them? theyll be deleted though not installed by package. -> you can't control that.
-=> HOW ABOUT NOT HAVING GLOBAL INSTALLS AT ALL SINCE THEY ARE OUTSIDE OF UPM'S FULL CONTROL
--> Problem: no default location. :(
+Executes the uninstall script of the package, which will uninstall the **global installation**.
+To "uninstall" a local install, just delete the directory, idiot!
+Problem: confusion with `remove`
 
 ***
 
@@ -71,23 +64,6 @@ After that, upm will check if the package *is* a upm package using `verify`.
 **`link <package-ident-from> [<package-ident-from2> [...]] <package-ident-to>`**  
 Creates a package `<package-ident-to>`, which acts like a normal package but links to one or more packages.
 
-***
-
-**`build <package-identifier>`**  
-
-Builds the package matching `package-identifier` using the build script provided by the package, which usually consists of compiling and linking or building documents.  
-upm will also allow prebuilt binaries and use those if they exist and match the platform.
-Runs `install-run-dep` afterwards if necessary.
-Runs `verify` beforehand.  
-`load`s if no meta file exists.
-
-***
-
-**`clean <package-identifier>`**
-
-Deletes the build directory of the package.
-
-Use before publishing if you don't want prebuilt packages.
 
 ***
 
@@ -132,7 +108,7 @@ Does the same as `copy` but ensures that the package will be copied from this co
 ***
 
 **`move [(-f | --force)] <package-ident-from> <package-ident-to>`**  
- 
+
 Same effect as `copy` and `remove [--local] <package-ident-from>` afterwards.
 
 ***
