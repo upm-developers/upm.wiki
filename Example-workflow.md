@@ -17,6 +17,7 @@ dep.run = libzip@9-11
 ### The user
 1. `$ upm get zip-gui`
 1. `$ upm run zip-gui`  
+
 Or, if you want to run directly:
 1. `$ upm install zip-gui`
 1. `$ zip-gui`  
