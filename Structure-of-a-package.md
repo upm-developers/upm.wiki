@@ -1,3 +1,5 @@
+Test
+
 upm will let you decide how you want to structure your package, it makes as few restrictions as possible.  
 However, it somehow *has* to read your package, so you have to do at least one of these:  
   1. Create a script called `.upm-package-load.*` in the root of your package.  
@@ -95,7 +97,7 @@ Invoked on `upm test`. Should test if this package is able to run flawlessly and
 
 ***
 
- * `dep.package` *(default: ` `)*   
+ * `dep.package` *(default: ` `)*
 List of identifiers of packages this package depends on for existing as package.  
 The dependencies will be installed into `<package-dir>/dep` by default.  
 
