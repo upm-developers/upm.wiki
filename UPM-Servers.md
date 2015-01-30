@@ -8,7 +8,7 @@ The upm server don’t save the packages but the location and the important info
 4. password to change the settings
 
 
-## Save-Sting
+## Save-String
 \<name>|{\<version1\>|\<version2\>|…}|\<hashPass\>
 
 versions:
