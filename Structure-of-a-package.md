@@ -56,7 +56,7 @@ Currently used for human reading.
 
 ***
 
- * `install-script` *(default: `scripts/install.*`)*
+ * `install-script` _(default: `scripts/install.*`)_
 See Command `upm install`.  
 Path relative to package root.
 
